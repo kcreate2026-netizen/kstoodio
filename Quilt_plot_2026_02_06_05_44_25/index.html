@@ -1,18 +1,210 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/p5.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/addons/p5.sound.min.js"></script>
-    
-    
-    
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <meta charset="utf-8" />
+<head>
+<meta charset="UTF-8">
+<title>Krishna Dave</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  </head>
-  <body>
-    <main>
-    </main>
-    <script src="sketch.js"></script>
-  </body>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: Inter, sans-serif;
+  background: #fff;
+  color: #111;
+  overflow-x: hidden;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 14px;
+  height: 14px;
+  border: 1px solid red;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: transform .15s ease;
+}
+
+/* HOME */
+.home {
+  height: 100vh;
+  position: relative;
+}
+
+.home iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.home-ui {
+  position: absolute;
+  inset: 0;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.home-ui h1 {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 500;
+  color: red;
+}
+
+.home-ui p {
+  margin-top: 12px;
+  font-size: 1.2rem;
+}
+
+.home-ui span {
+  margin-top: 48px;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+}
+
+/* WORKS */
+.works {
+  padding: 200px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 240px;
+}
+
+.work {
+  max-width: 420px;
+  opacity: 0;
+  transform: translateY(80px);
+  transition: all 1s cubic-bezier(.2,.8,.2,1);
+  position: relative;
+}
+
+.work.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.work img {
+  width: 100%;
+  display: block;
+}
+
+.work figcaption {
+  margin-top: 10px;
+  font-size: 0.75rem;
+  color: #666;
+}
+
+/* PLACEMENT */
+.left { align-self: flex-start; }
+.right { align-self: flex-end; }
+.center { align-self: center; }
+
+.large img { max-width: 720px; }
+.tall img { aspect-ratio: 4/5; }
+
+/* FOOTER */
+footer {
+  padding: 140px 48px;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .work {
+    align-self: center !important;
+  }
+  .works {
+    gap: 140px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+
+<!-- HOME -->
+<section class="home">
+  <iframe src="https://editor.p5js.org/kcreate2026/full/Au3MH4vON"></iframe>
+
+  <div class="home-ui">
+    <h1>Krishna Dave</h1>
+    <p>created to create</p>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="works">
+
+  <figure class="work left">
+    <img src="assets/work1.jpg">
+    <figcaption>Logo concept</figcaption>
+  </figure>
+
+  <figure class="work right">
+    <img src="assets/work2.jpg">
+    <figcaption>Brand identity</figcaption>
+  </figure>
+
+  <figure class="work center large">
+    <img src="assets/work3.jpg">
+    <figcaption>Packaging design</figcaption>
+  </figure>
+
+  <figure class="work left tall">
+    <img src="assets/work4.jpg">
+    <figcaption>Poster visual</figcaption>
+  </figure>
+
+</section>
+
+<footer>
+  kcreate2026@gmail.com
+</footer>
+
+<script>
+/* CURSOR */
+const cursor = document.querySelector('.cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+
+/* REVEAL */
+const works = document.querySelectorAll('.work');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.2 });
+
+works.forEach(w => observer.observe(w));
+
+/* FLOATING PARALLAX */
+window.addEventListener('scroll', () => {
+  works.forEach((work, i) => {
+    const speed = (i % 2 === 0 ? 1 : -1) * 0.08;
+    work.style.transform =
+      `translateY(${window.scrollY * speed}px)`;
+  });
+});
+</script>
+
+</body>
 </html>
